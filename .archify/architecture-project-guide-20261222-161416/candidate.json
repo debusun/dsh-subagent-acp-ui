@@ -1,0 +1,670 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "dsh-subagent-acp-ui 架构导览",
+    "locale": "zh-CN",
+    "output": ".archify/architecture-project-guide-20261222-161416/dsh-subagent-acp-ui-architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/debusun/dsh-subagent-acp-ui.git",
+      "revision": "a12e6a027a349ac852c1afdc492caf9b30268e58"
+    },
+    "views": [
+      {
+        "id": "config",
+        "label": "配置保存链路",
+        "focus": [
+          "user",
+          "client",
+          "dsh",
+          "index",
+          "settings",
+          "acp-provider",
+          "subagent-tool"
+        ],
+        "note": "表单或 acp_targets 写入 targets，settings 事件触发 rebuild 重新挂载官方组件"
+      },
+      {
+        "id": "delegate",
+        "label": "委派执行链路",
+        "focus": [
+          "user",
+          "dsh",
+          "subagent-tool",
+          "routing-skill",
+          "targets-tool",
+          "acp-provider",
+          "acp-agent"
+        ],
+        "note": "主智能体按路由 skill 选目标，调用 subagent_acp_<目标> 经官方 provider 启动 ACP 进程"
+      },
+      {
+        "id": "probe",
+        "label": "探测与预设",
+        "focus": [
+          "client",
+          "index",
+          "probe",
+          "presets",
+          "presets-source",
+          "acp-agent"
+        ],
+        "note": "HTTP 端点负责握手/verify 探测与适配清单读取、在线刷新和缓存"
+      }
+    ]
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "用户",
+      "sublabel": "配置页 / 对话",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 27,
+          "end_line": 46,
+          "label": "配置入口说明"
+        },
+        {
+          "path": "lib/client.js",
+          "line": 1,
+          "end_line": 19,
+          "label": "配置页定位"
+        }
+      ],
+      "pos": [
+        460,
+        40
+      ],
+      "size": [
+        120,
+        60
+      ]
+    },
+    {
+      "id": "dsh",
+      "type": "backend",
+      "label": "DSH 宿主运行时",
+      "sublabel": "settings · webServer · tools · skills",
+      "sources": [
+        {
+          "path": "lib/index.js",
+          "line": 36,
+          "end_line": 37,
+          "label": "宿主服务依赖"
+        },
+        {
+          "path": "lib/index.js",
+          "line": 431,
+          "end_line": 445,
+          "label": "注册工具与 skill"
+        },
+        {
+          "path": "package.json",
+          "line": 65,
+          "end_line": 84,
+          "label": "DSH bundle/client 元数据"
+        }
+      ],
+      "pos": [
+        620,
+        150
+      ],
+      "size": [
+        242,
+        60
+      ]
+    },
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "配置页 UI",
+      "sublabel": "client.js · React 槽位",
+      "sources": [
+        {
+          "path": "lib/client.js",
+          "line": 21,
+          "end_line": 41,
+          "label": "模块加载与槽位常量"
+        },
+        {
+          "path": "lib/client.js",
+          "line": 1158,
+          "end_line": 1353,
+          "label": "浏览器侧 apply"
+        },
+        {
+          "path": "package.json",
+          "line": 69,
+          "end_line": 79,
+          "label": "client 注入声明"
+        }
+      ],
+      "pos": [
+        180,
+        150
+      ],
+      "size": [
+        147,
+        60
+      ]
+    },
+    {
+      "id": "index",
+      "type": "backend",
+      "label": "插件编排",
+      "sublabel": "index.js · apply / rebuild",
+      "sources": [
+        {
+          "path": "lib/index.js",
+          "line": 277,
+          "end_line": 391,
+          "label": "apply 与 rebuild"
+        },
+        {
+          "path": "lib/index.js",
+          "line": 453,
+          "end_line": 530,
+          "label": "HTTP 路由注册"
+        },
+        {
+          "path": "lib/index.js",
+          "line": 47,
+          "end_line": 74,
+          "label": "Config 目标与开关"
+        }
+      ],
+      "pos": [
+        640,
+        300
+      ],
+      "size": [
+        172,
+        60
+      ]
+    },
+    {
+      "id": "probe",
+      "type": "backend",
+      "label": "连通性探测",
+      "sublabel": "probe.js · 握手 / verify",
+      "sources": [
+        {
+          "path": "lib/probe.js",
+          "line": 49,
+          "end_line": 62,
+          "label": "可执行文件解析"
+        },
+        {
+          "path": "lib/probe.js",
+          "line": 94,
+          "end_line": 219,
+          "label": "probeTarget 握手与 prompt"
+        }
+      ],
+      "pos": [
+        270,
+        440
+      ],
+      "size": [
+        160,
+        60
+      ]
+    },
+    {
+      "id": "targets-tool",
+      "type": "backend",
+      "label": "acp_targets 工具",
+      "sublabel": "targets-tool.js · CRUD / test",
+      "sources": [
+        {
+          "path": "lib/targets-tool.js",
+          "line": 47,
+          "end_line": 148,
+          "label": "createTargetsTool 定义"
+        }
+      ],
+      "pos": [
+        300,
+        300
+      ],
+      "size": [
+        191,
+        60
+      ]
+    },
+    {
+      "id": "model-args",
+      "type": "backend",
+      "label": "模型占位展开",
+      "sublabel": "model-args.js · {model}",
+      "sources": [
+        {
+          "path": "lib/model-args.js",
+          "line": 24,
+          "end_line": 57,
+          "label": "expandModelArgs/Env"
+        },
+        {
+          "path": "lib/index.js",
+          "line": 177,
+          "end_line": 183,
+          "label": "挂载时展开参数"
+        }
+      ],
+      "pos": [
+        500,
+        440
+      ],
+      "size": [
+        153,
+        60
+      ]
+    },
+    {
+      "id": "routing-skill",
+      "type": "backend",
+      "label": "路由 Skill",
+      "sublabel": "acp-subagent-routing",
+      "sources": [
+        {
+          "path": "lib/index.js",
+          "line": 40,
+          "end_line": 44,
+          "label": "Skill 元数据与正文读取"
+        },
+        {
+          "path": "skills/acp-subagent-routing/SKILL.md",
+          "line": 1,
+          "end_line": 19,
+          "label": "目标管理与唤醒命令"
+        }
+      ],
+      "pos": [
+        40,
+        300
+      ],
+      "size": [
+        134,
+        60
+      ]
+    },
+    {
+      "id": "acp-provider",
+      "type": "backend",
+      "label": "官方 ACP provider",
+      "sublabel": "@deepseek-ai/dsh-subagent-acp",
+      "sources": [
+        {
+          "path": "lib/index.js",
+          "line": 170,
+          "end_line": 194,
+          "label": "mountTarget 挂载官方插件"
+        },
+        {
+          "path": "package.json",
+          "line": 50,
+          "end_line": 53,
+          "label": "运行时依赖"
+        }
+      ],
+      "pos": [
+        940,
+        440
+      ],
+      "size": [
+        191,
+        60
+      ]
+    },
+    {
+      "id": "subagent-tool",
+      "type": "backend",
+      "label": "官方委派工具",
+      "sublabel": "dsh-tool-subagent",
+      "sources": [
+        {
+          "path": "lib/index.js",
+          "line": 185,
+          "end_line": 192,
+          "label": "按目标挂载 ToolPlugin"
+        },
+        {
+          "path": "package.json",
+          "line": 50,
+          "end_line": 53,
+          "label": "运行时依赖"
+        }
+      ],
+      "pos": [
+        940,
+        300
+      ],
+      "size": [
+        135,
+        60
+      ]
+    },
+    {
+      "id": "acp-agent",
+      "type": "external",
+      "label": "ACP 子智能体进程",
+      "sublabel": "stdio · 按目标固定模型",
+      "sources": [
+        {
+          "path": "lib/index.js",
+          "line": 177,
+          "end_line": 183,
+          "label": "传入启动契约"
+        },
+        {
+          "path": "adapters/agents.json",
+          "line": 5,
+          "end_line": 18,
+          "label": "OpenCode 启动契约示例"
+        },
+        {
+          "path": "lib/probe.js",
+          "line": 110,
+          "end_line": 145,
+          "label": "探测侧 spawn 与 ndJson 连接"
+        }
+      ],
+      "pos": [
+        270,
+        640
+      ],
+      "size": [
+        164,
+        60
+      ]
+    },
+    {
+      "id": "presets",
+      "type": "database",
+      "label": "适配预设",
+      "sublabel": "agents.json + 缓存",
+      "sources": [
+        {
+          "path": "lib/index.js",
+          "line": 76,
+          "end_line": 115,
+          "label": "内置预设与缓存合并"
+        },
+        {
+          "path": "adapters/agents.json",
+          "line": 1,
+          "end_line": 97,
+          "label": "预设数据"
+        }
+      ],
+      "pos": [
+        1000,
+        560
+      ],
+      "size": [
+        122,
+        60
+      ]
+    },
+    {
+      "id": "presets-source",
+      "type": "cloud",
+      "label": "jsDelivr 清单",
+      "sublabel": "adaptersUrl（可配置）",
+      "sources": [
+        {
+          "path": "lib/index.js",
+          "line": 71,
+          "end_line": 74,
+          "label": "adaptersUrl 默认值"
+        },
+        {
+          "path": "lib/index.js",
+          "line": 122,
+          "end_line": 137,
+          "label": "refreshPresets 拉取与缓存"
+        }
+      ],
+      "pos": [
+        800,
+        560
+      ],
+      "size": [
+        142,
+        60
+      ]
+    },
+    {
+      "id": "settings",
+      "type": "database",
+      "label": "DSH 设置存储",
+      "sublabel": "targets · 入口开关",
+      "sources": [
+        {
+          "path": "lib/index.js",
+          "line": 393,
+          "end_line": 407,
+          "label": "writeTargets 写入 settings"
+        },
+        {
+          "path": "cordis.patch.yml",
+          "line": 6,
+          "end_line": 10,
+          "label": "bundle 初始配置"
+        }
+      ],
+      "pos": [
+        620,
+        560
+      ],
+      "size": [
+        135,
+        60
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "宿主侧插件模块（Node）",
+      "wraps": [
+        "index",
+        "probe",
+        "targets-tool",
+        "model-args",
+        "routing-skill"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "浏览器侧（Web 客户端）",
+      "wraps": [
+        "client"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-page",
+      "from": "user",
+      "to": "client",
+      "label": "打开 / 编辑配置页",
+      "variant": "emphasis"
+    },
+    {
+      "id": "user-chat",
+      "from": "user",
+      "to": "dsh",
+      "label": "对话派发 / 管理",
+      "variant": "emphasis"
+    },
+    {
+      "id": "page-settings",
+      "from": "client",
+      "to": "dsh",
+      "label": "configForms / settings RPC"
+    },
+    {
+      "id": "page-http",
+      "from": "client",
+      "to": "index",
+      "label": "HTTP /acp-ui-*"
+    },
+    {
+      "id": "index-settings",
+      "from": "index",
+      "to": "settings",
+      "label": "settings.update(targets)"
+    },
+    {
+      "id": "settings-index",
+      "from": "settings",
+      "to": "index",
+      "label": "document-updated",
+      "variant": "dashed"
+    },
+    {
+      "id": "index-provider",
+      "from": "index",
+      "to": "acp-provider",
+      "label": "ctx.plugin 挂载"
+    },
+    {
+      "id": "index-tool",
+      "from": "index",
+      "to": "subagent-tool",
+      "label": "ctx.plugin 挂载"
+    },
+    {
+      "id": "index-probe",
+      "from": "index",
+      "to": "probe",
+      "label": "probeTarget()"
+    },
+    {
+      "id": "index-presets",
+      "from": "index",
+      "to": "presets",
+      "label": "读预设 / 写缓存"
+    },
+    {
+      "id": "index-remote",
+      "from": "index",
+      "to": "presets-source",
+      "label": "fetch(adaptersUrl)",
+      "variant": "dashed"
+    },
+    {
+      "id": "index-model",
+      "from": "index",
+      "to": "model-args",
+      "label": "expandModelArgs/Env()"
+    },
+    {
+      "id": "dsh-targets",
+      "from": "dsh",
+      "to": "targets-tool",
+      "label": "调用 acp_targets"
+    },
+    {
+      "id": "dsh-tool",
+      "from": "dsh",
+      "to": "subagent-tool",
+      "label": "调用 subagent_acp_<目标>"
+    },
+    {
+      "id": "dsh-skill",
+      "from": "dsh",
+      "to": "routing-skill",
+      "label": "加载路由 skill"
+    },
+    {
+      "id": "targets-index",
+      "from": "targets-tool",
+      "to": "index",
+      "label": "writeTargets()"
+    },
+    {
+      "id": "targets-probe",
+      "from": "targets-tool",
+      "to": "probe",
+      "label": "probeTarget()"
+    },
+    {
+      "id": "targets-model",
+      "from": "targets-tool",
+      "to": "model-args",
+      "label": "expandModelArgs/Env()"
+    },
+    {
+      "id": "skill-targets",
+      "from": "routing-skill",
+      "to": "targets-tool",
+      "label": "指引管理与排障",
+      "variant": "dashed"
+    },
+    {
+      "id": "tool-provider",
+      "from": "subagent-tool",
+      "to": "acp-provider",
+      "label": "按 providerName 委派"
+    },
+    {
+      "id": "provider-agent",
+      "from": "acp-provider",
+      "to": "acp-agent",
+      "label": "stdio ACP 会话"
+    },
+    {
+      "id": "probe-agent",
+      "from": "probe",
+      "to": "acp-agent",
+      "label": "握手 / verify prompt"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "配置生效主链路",
+      "items": [
+        "配置页与 acp_targets 都通过 settings 写入 targets",
+        "settings/document-updated 后重建挂载与 /acp-<目标> 命令",
+        "每个启用目标挂载 1 个官方 provider 与 1 个官方委派工具"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "功能定制入口",
+      "items": [
+        "新增 agent 预设 → adapters/agents.json 或 adaptersUrl 在线清单",
+        "配置字段/校验 → lib/index.js Config；表单 UI → lib/client.js TargetEditor",
+        "探测行为 → lib/probe.js；对话管理动作 → lib/targets-tool.js",
+        "HTTP 端点（presets / refresh / test / browse）→ lib/index.js apply"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "运行时边界",
+      "items": [
+        "浏览器侧 client.js 经 HTTP 与 settings RPC 访问宿主",
+        "委派始终走官方 @deepseek-ai/dsh-subagent-acp，本插件不实现 ACP 客户端",
+        "probe.js 只做健康检查：握手不耗 token，verify 会消耗少量 token"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "已知限制（官方 provider 行为）",
+      "items": [
+        "模型按目标全局固定，不能在调用时选择",
+        "一次性运行、不能续跑；无进程池，每次委派付启动与握手成本",
+        "权限请求由目标 permission 策略当场应答，不上浮主会话"
+      ]
+    }
+  ]
+}

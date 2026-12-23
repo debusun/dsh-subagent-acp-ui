@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "59cb6ac6-e72a-450c-a529-80f7a1b30d58",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/bcy/Workspace/AiCoding/Project/DshPlugin/dsh-subagent-acp-ui/.archify/architecture-project-guide-20261222-161416/candidate.review-2.json",
+  "output": "/home/bcy/Workspace/AiCoding/Project/DshPlugin/dsh-subagent-acp-ui/.archify/architecture-project-guide-20261222-161416/dsh-subagent-acp-ui-architecture.html",
+  "specification": {
+    "sha256": "14e3e54df0984120be73213ccb677286711cb13e13015fa560a9bfd13502b2fe",
+    "bytes": 14885
+  },
+  "artifact": {
+    "sha256": "67d370716e7bb38defa274c6b18107e247f9e8a2b297dc1aa27aeaa63c37fbbe",
+    "bytes": 973612
+  }
+}

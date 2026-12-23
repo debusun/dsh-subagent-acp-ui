@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/bcy/Workspace/AiCoding/Project/DshPlugin/dsh-subagent-acp-ui/.archify/architecture-project-guide-20261222-161416/candidate.review-2.json",
+    "sha256": "14e3e54df0984120be73213ccb677286711cb13e13015fa560a9bfd13502b2fe",
+    "bytes": 14885
+  },
+  "artifact": {
+    "path": "/home/bcy/Workspace/AiCoding/Project/DshPlugin/dsh-subagent-acp-ui/.archify/architecture-project-guide-20261222-161416/dsh-subagent-acp-ui-architecture.html",
+    "sha256": "67d370716e7bb38defa274c6b18107e247f9e8a2b297dc1aa27aeaa63c37fbbe",
+    "bytes": 973612
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/bcy/Workspace/AiCoding/Project/DshPlugin/dsh-subagent-acp-ui/.archify/architecture-project-guide-20261222-161416/review-2/dsh-subagent-acp-ui-architecture.finalize.json",
+    "summaryReceipt": "/home/bcy/Workspace/AiCoding/Project/DshPlugin/dsh-subagent-acp-ui/.archify/architecture-project-guide-20261222-161416/review-2/dsh-subagent-acp-ui-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/home/bcy/Workspace/AiCoding/Project/DshPlugin/dsh-subagent-acp-ui/.archify/architecture-project-guide-20261222-161416/review-2/dsh-subagent-acp-ui-architecture.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "a12e6a027a349ac852c1afdc492caf9b30268e58",
+    "count": 31
+  },
+  "codeAnalysisOffer": {
+    "action": "offer-code-analysis",
+    "reason": "Archify’s built-in Architecture Diagnosis adds component findings, a radial star map, and a rotatable 3D view of repository dependencies.",
+    "instruction": "Use the referenced pitch once per repository and wait for consent before starting.",
+    "dependencies": "installed",
+    "diagramButton": true,
+    "quality": "showcase",
+    "start": {
+      "argv": [
+        "/home/bcy/opt/node-v24.19.0-linux-x64/bin/node",
+        "/home/bcy/.dsh/profiles/web/node_modules/@tt-a1i/archify-dsh/skills/archify/bin/archify.mjs",
+        "start",
+        "/home/bcy/Workspace/AiCoding/Project/DshPlugin/dsh-subagent-acp-ui",
+        "--ir",
+        "/home/bcy/Workspace/AiCoding/Project/DshPlugin/dsh-subagent-acp-ui/.archify/architecture-project-guide-20261222-161416/candidate.review-2.json",
+        "--quality",
+        "showcase"
+      ]
+    },
+    "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 6031,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 7
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "user-page",
+            "from": "user",
+            "to": "client",
+            "label": "打开 / 编辑配置页",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "right": {
+            "id": "dsh-skill",
+            "from": "dsh",
+            "to": "routing-skill",
+            "label": "加载路由 skill",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "point": [
+            253.5,
+            126
+          ]
+        },
+        {
+          "left": {
+            "id": "page-http",
+            "from": "client",
+            "to": "index",
+            "label": "HTTP /acp-ui-*",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "id": "dsh-targets",
+            "from": "dsh",
+            "to": "targets-tool",
+            "label": "调用 acp_targets",
+            "collectionIndex": 12,
+            "artifactIndex": 13
+          },
+          "point": [
+            475,
+            255
+          ]
+        },
+        {
+          "left": {
+            "id": "index-settings",
+            "from": "index",
+            "to": "settings",
+            "label": "settings.update(targets)",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "settings-index",
+            "from": "settings",
+            "to": "index",
+            "label": "document-updated",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "point": [
+            712,
+            384
+          ],
+          "sharedNode": "index"
+        },
+        {
+          "left": {
+            "id": "index-settings",
+            "from": "index",
+            "to": "settings",
+            "label": "settings.update(targets)",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "index-probe",
+            "from": "index",
+            "to": "probe",
+            "label": "probeTarget()",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "point": [
+            698,
+            460
+          ],
+          "sharedNode": "index"
+        },
+        {
+          "left": {
+            "id": "settings-index",
+            "from": "settings",
+            "to": "index",
+            "label": "document-updated",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "right": {
+            "id": "index-probe",
+            "from": "index",
+            "to": "probe",
+            "label": "probeTarget()",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "point": [
+            694.5,
+            523.0830052442584
+          ],
+          "sharedNode": "index"
+        },
+        {
+          "left": {
+            "id": "index-presets",
+            "from": "index",
+            "to": "presets",
+            "label": "读预设 / 写缓存",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "right": {
+            "id": "index-remote",
+            "from": "index",
+            "to": "presets-source",
+            "label": "fetch(adaptersUrl)",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            754,
+            384
+          ],
+          "sharedNode": "index"
+        },
+        {
+          "left": {
+            "id": "index-presets",
+            "from": "index",
+            "to": "presets",
+            "label": "读预设 / 写缓存",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "right": {
+            "id": "provider-agent",
+            "from": "acp-provider",
+            "to": "acp-agent",
+            "label": "stdio ACP 会话",
+            "collectionIndex": 20,
+            "artifactIndex": 21
+          },
+          "point": [
+            956,
+            536
+          ]
+        }
+      ],
+      "detours": [],
+      "truncated": false
+    },
+    "hints": [
+      "dsh has 4 relationships facing its left side, which fits 3 ports: make that side at least 74px, or move some of those neighbours so they face another side of dsh.",
+      "index has 4 relationships facing its left side, which fits 3 ports: make that side at least 74px, or move some of those neighbours so they face another side of index.",
+      "user → client crosses dsh → routing-skill: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "client → index crosses dsh → targets-tool: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "index → settings and settings → index cross next to index: trace both routes near index and check whether each has room for a separate approach.",
+      "index → settings and index → probe cross next to index: move node settings or probe so the two reach index from different sides (for example one level with it, one directly above or below it).",
+      "settings → index and index → probe cross next to index: move node settings or probe so the two reach index from different sides (for example one level with it, one directly above or below it).",
+      "index → presets and index → presets-source cross next to index: move node presets or presets-source so the two reach index from different sides (for example one level with it, one directly above or below it)."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

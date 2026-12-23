@@ -1,0 +1,1024 @@
+{
+  "ok": true,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "routedPlacementCandidates": 0,
+  "viewBox": [
+    1171,
+    768
+  ],
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "用户",
+      "x": 460,
+      "y": 40,
+      "width": 120,
+      "height": 60,
+      "pos": [
+        460,
+        40
+      ]
+    },
+    {
+      "id": "dsh",
+      "type": "backend",
+      "label": "DSH 宿主运行时",
+      "x": 620,
+      "y": 150,
+      "width": 242,
+      "height": 60,
+      "pos": [
+        620,
+        150
+      ]
+    },
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "配置页 UI",
+      "x": 180,
+      "y": 150,
+      "width": 147,
+      "height": 60,
+      "pos": [
+        180,
+        150
+      ]
+    },
+    {
+      "id": "index",
+      "type": "backend",
+      "label": "插件编排",
+      "x": 640,
+      "y": 300,
+      "width": 172,
+      "height": 60,
+      "pos": [
+        640,
+        300
+      ]
+    },
+    {
+      "id": "probe",
+      "type": "backend",
+      "label": "连通性探测",
+      "x": 270,
+      "y": 440,
+      "width": 160,
+      "height": 60,
+      "pos": [
+        270,
+        440
+      ]
+    },
+    {
+      "id": "targets-tool",
+      "type": "backend",
+      "label": "acp_targets 工具",
+      "x": 300,
+      "y": 300,
+      "width": 191,
+      "height": 60,
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "id": "model-args",
+      "type": "backend",
+      "label": "模型占位展开",
+      "x": 500,
+      "y": 440,
+      "width": 153,
+      "height": 60,
+      "pos": [
+        500,
+        440
+      ]
+    },
+    {
+      "id": "routing-skill",
+      "type": "backend",
+      "label": "路由 Skill",
+      "x": 40,
+      "y": 300,
+      "width": 134,
+      "height": 60,
+      "pos": [
+        40,
+        300
+      ]
+    },
+    {
+      "id": "acp-provider",
+      "type": "backend",
+      "label": "官方 ACP provider",
+      "x": 940,
+      "y": 440,
+      "width": 191,
+      "height": 60,
+      "pos": [
+        940,
+        440
+      ]
+    },
+    {
+      "id": "subagent-tool",
+      "type": "backend",
+      "label": "官方委派工具",
+      "x": 940,
+      "y": 300,
+      "width": 135,
+      "height": 60,
+      "pos": [
+        940,
+        300
+      ]
+    },
+    {
+      "id": "acp-agent",
+      "type": "external",
+      "label": "ACP 子智能体进程",
+      "x": 270,
+      "y": 640,
+      "width": 164,
+      "height": 60,
+      "pos": [
+        270,
+        640
+      ]
+    },
+    {
+      "id": "presets",
+      "type": "database",
+      "label": "适配预设",
+      "x": 1000,
+      "y": 560,
+      "width": 122,
+      "height": 60,
+      "pos": [
+        1000,
+        560
+      ]
+    },
+    {
+      "id": "presets-source",
+      "type": "cloud",
+      "label": "jsDelivr 清单",
+      "x": 800,
+      "y": 560,
+      "width": 142,
+      "height": 60,
+      "pos": [
+        800,
+        560
+      ]
+    },
+    {
+      "id": "settings",
+      "type": "database",
+      "label": "DSH 设置存储",
+      "x": 620,
+      "y": 560,
+      "width": 135,
+      "height": 60,
+      "pos": [
+        620,
+        560
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "宿主侧插件模块（Node）",
+      "x": 10,
+      "y": 270,
+      "width": 832,
+      "height": 250,
+      "wraps": [
+        "index",
+        "probe",
+        "targets-tool",
+        "model-args",
+        "routing-skill"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "浏览器侧（Web 客户端）",
+      "x": 150,
+      "y": 120,
+      "width": 207,
+      "height": 110,
+      "wraps": [
+        "client"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "user",
+      "to": "client",
+      "label": "打开 / 编辑配置页",
+      "variant": "emphasis",
+      "route": "auto",
+      "points": [
+        [
+          460,
+          70
+        ],
+        [
+          253.5,
+          70
+        ],
+        [
+          253.5,
+          150
+        ]
+      ],
+      "labelAt": [
+        254,
+        100
+      ]
+    },
+    {
+      "from": "user",
+      "to": "dsh",
+      "label": "对话派发 / 管理",
+      "variant": "emphasis",
+      "route": "auto",
+      "points": [
+        [
+          580,
+          70
+        ],
+        [
+          741,
+          70
+        ],
+        [
+          741,
+          150
+        ]
+      ],
+      "labelAt": [
+        741,
+        100
+      ]
+    },
+    {
+      "from": "client",
+      "to": "dsh",
+      "label": "configForms / settings RPC",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          327,
+          170.66666666666666
+        ],
+        [
+          620,
+          170.66666666666666
+        ]
+      ],
+      "labelAt": [
+        474,
+        161
+      ]
+    },
+    {
+      "from": "client",
+      "to": "index",
+      "label": "HTTP /acp-ui-*",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          311,
+          210
+        ],
+        [
+          311,
+          255
+        ],
+        [
+          656,
+          255
+        ],
+        [
+          656,
+          300
+        ]
+      ],
+      "labelAt": [
+        266,
+        236
+      ]
+    },
+    {
+      "from": "index",
+      "to": "settings",
+      "label": "settings.update(targets)",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          712,
+          360
+        ],
+        [
+          712,
+          460
+        ],
+        [
+          680.5,
+          460
+        ],
+        [
+          680.5,
+          560
+        ]
+      ],
+      "labelAt": [
+        612,
+        551
+      ]
+    },
+    {
+      "from": "settings",
+      "to": "index",
+      "label": "document-updated",
+      "variant": "dashed",
+      "route": "auto",
+      "points": [
+        [
+          694.5,
+          560
+        ],
+        [
+          694.5,
+          384
+        ],
+        [
+          726,
+          384
+        ],
+        [
+          726,
+          360
+        ]
+      ],
+      "labelAt": [
+        730,
+        551
+      ]
+    },
+    {
+      "from": "index",
+      "to": "acp-provider",
+      "label": "ctx.plugin 挂载",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          812,
+          337
+        ],
+        [
+          876,
+          337
+        ],
+        [
+          876,
+          470
+        ],
+        [
+          940,
+          470
+        ]
+      ],
+      "labelAt": [
+        923,
+        407
+      ]
+    },
+    {
+      "from": "index",
+      "to": "subagent-tool",
+      "label": "ctx.plugin 挂载",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          812,
+          323
+        ],
+        [
+          940,
+          323
+        ]
+      ],
+      "labelAt": [
+        876,
+        313
+      ]
+    },
+    {
+      "from": "index",
+      "to": "probe",
+      "label": "probeTarget()",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          698,
+          360
+        ],
+        [
+          698,
+          524
+        ],
+        [
+          359,
+          524
+        ],
+        [
+          359,
+          500
+        ]
+      ],
+      "labelAt": [
+        529,
+        514
+      ]
+    },
+    {
+      "from": "index",
+      "to": "presets",
+      "label": "读预设 / 写缓存",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          754,
+          360
+        ],
+        [
+          754,
+          536
+        ],
+        [
+          1061,
+          536
+        ],
+        [
+          1061,
+          560
+        ]
+      ],
+      "labelAt": [
+        801,
+        451
+      ]
+    },
+    {
+      "from": "index",
+      "to": "presets-source",
+      "label": "fetch(adaptersUrl)",
+      "variant": "dashed",
+      "route": "auto",
+      "points": [
+        [
+          740,
+          360
+        ],
+        [
+          740,
+          384
+        ],
+        [
+          871,
+          384
+        ],
+        [
+          871,
+          560
+        ]
+      ],
+      "labelAt": [
+        817,
+        475
+      ]
+    },
+    {
+      "from": "index",
+      "to": "model-args",
+      "label": "expandModelArgs/Env()",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          640,
+          344
+        ],
+        [
+          576.5,
+          344
+        ],
+        [
+          576.5,
+          440
+        ]
+      ],
+      "labelAt": [
+        577,
+        363
+      ]
+    },
+    {
+      "from": "dsh",
+      "to": "targets-tool",
+      "label": "调用 acp_targets",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          620,
+          194
+        ],
+        [
+          475,
+          194
+        ],
+        [
+          475,
+          300
+        ]
+      ],
+      "labelAt": [
+        548,
+        214
+      ]
+    },
+    {
+      "from": "dsh",
+      "to": "subagent-tool",
+      "label": "调用 subagent_acp_<目标>",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          862,
+          180
+        ],
+        [
+          993.5,
+          180
+        ],
+        [
+          993.5,
+          300
+        ]
+      ],
+      "labelAt": [
+        994,
+        230
+      ]
+    },
+    {
+      "from": "dsh",
+      "to": "routing-skill",
+      "label": "加载路由 skill",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          725.95,
+          150
+        ],
+        [
+          725.95,
+          126
+        ],
+        [
+          107,
+          126
+        ],
+        [
+          107,
+          300
+        ]
+      ],
+      "labelAt": [
+        416,
+        116
+      ]
+    },
+    {
+      "from": "targets-tool",
+      "to": "index",
+      "label": "writeTargets()",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          491,
+          330
+        ],
+        [
+          640,
+          330
+        ]
+      ],
+      "labelAt": [
+        566,
+        320
+      ]
+    },
+    {
+      "from": "targets-tool",
+      "to": "probe",
+      "label": "probeTarget()",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          343,
+          360
+        ],
+        [
+          343,
+          440
+        ]
+      ],
+      "labelAt": [
+        301,
+        403
+      ]
+    },
+    {
+      "from": "targets-tool",
+      "to": "model-args",
+      "label": "expandModelArgs/Env()",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          491,
+          344
+        ],
+        [
+          516,
+          344
+        ],
+        [
+          516,
+          440
+        ]
+      ],
+      "labelAt": [
+        516,
+        382
+      ]
+    },
+    {
+      "from": "routing-skill",
+      "to": "targets-tool",
+      "label": "指引管理与排障",
+      "variant": "dashed",
+      "route": "auto",
+      "points": [
+        [
+          174,
+          337
+        ],
+        [
+          300,
+          337
+        ]
+      ],
+      "labelAt": [
+        237,
+        327
+      ]
+    },
+    {
+      "from": "subagent-tool",
+      "to": "acp-provider",
+      "label": "按 providerName 委派",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          1007.5,
+          360
+        ],
+        [
+          1007.5,
+          440
+        ]
+      ],
+      "labelAt": [
+        1067,
+        403
+      ]
+    },
+    {
+      "from": "acp-provider",
+      "to": "acp-agent",
+      "label": "stdio ACP 会话",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          956,
+          500
+        ],
+        [
+          956,
+          656
+        ],
+        [
+          434,
+          656
+        ]
+      ],
+      "labelAt": [
+        695,
+        646
+      ]
+    },
+    {
+      "from": "probe",
+      "to": "acp-agent",
+      "label": "握手 / verify prompt",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          345,
+          500
+        ],
+        [
+          345,
+          640
+        ]
+      ],
+      "labelAt": [
+        286,
+        573
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "text": "打开 / 编辑配置页",
+      "x": 208,
+      "y": 90,
+      "width": 92,
+      "height": 14,
+      "labelAt": [
+        254,
+        100
+      ]
+    },
+    {
+      "text": "对话派发 / 管理",
+      "x": 700,
+      "y": 90,
+      "width": 82,
+      "height": 14,
+      "labelAt": [
+        741,
+        100
+      ]
+    },
+    {
+      "text": "configForms / settings RPC",
+      "x": 406,
+      "y": 151,
+      "width": 135,
+      "height": 14,
+      "labelAt": [
+        474,
+        161
+      ]
+    },
+    {
+      "text": "HTTP /acp-ui-*",
+      "x": 228,
+      "y": 226,
+      "width": 77,
+      "height": 14,
+      "labelAt": [
+        266,
+        236
+      ]
+    },
+    {
+      "text": "settings.update(targets)",
+      "x": 549,
+      "y": 541,
+      "width": 125,
+      "height": 14,
+      "labelAt": [
+        612,
+        551
+      ]
+    },
+    {
+      "text": "document-updated",
+      "x": 687,
+      "y": 541,
+      "width": 87,
+      "height": 14,
+      "labelAt": [
+        730,
+        551
+      ]
+    },
+    {
+      "text": "ctx.plugin 挂载",
+      "x": 882,
+      "y": 397,
+      "width": 82,
+      "height": 14,
+      "labelAt": [
+        923,
+        407
+      ]
+    },
+    {
+      "text": "ctx.plugin 挂载",
+      "x": 835,
+      "y": 303,
+      "width": 82,
+      "height": 14,
+      "labelAt": [
+        876,
+        313
+      ]
+    },
+    {
+      "text": "probeTarget()",
+      "x": 492,
+      "y": 504,
+      "width": 72,
+      "height": 14,
+      "labelAt": [
+        529,
+        514
+      ]
+    },
+    {
+      "text": "读预设 / 写缓存",
+      "x": 760,
+      "y": 441,
+      "width": 82,
+      "height": 14,
+      "labelAt": [
+        801,
+        451
+      ]
+    },
+    {
+      "text": "fetch(adaptersUrl)",
+      "x": 769,
+      "y": 465,
+      "width": 96,
+      "height": 14,
+      "labelAt": [
+        817,
+        475
+      ]
+    },
+    {
+      "text": "expandModelArgs/Env()",
+      "x": 521,
+      "y": 353,
+      "width": 111,
+      "height": 14,
+      "labelAt": [
+        577,
+        363
+      ]
+    },
+    {
+      "text": "调用 acp_targets",
+      "x": 504,
+      "y": 204,
+      "width": 87,
+      "height": 14,
+      "labelAt": [
+        548,
+        214
+      ]
+    },
+    {
+      "text": "调用 subagent_acp_<目标>",
+      "x": 931,
+      "y": 220,
+      "width": 125,
+      "height": 14,
+      "labelAt": [
+        994,
+        230
+      ]
+    },
+    {
+      "text": "加载路由 skill",
+      "x": 378,
+      "y": 106,
+      "width": 77,
+      "height": 14,
+      "labelAt": [
+        416,
+        116
+      ]
+    },
+    {
+      "text": "writeTargets()",
+      "x": 527,
+      "y": 310,
+      "width": 77,
+      "height": 14,
+      "labelAt": [
+        566,
+        320
+      ]
+    },
+    {
+      "text": "probeTarget()",
+      "x": 265,
+      "y": 393,
+      "width": 72,
+      "height": 14,
+      "labelAt": [
+        301,
+        403
+      ]
+    },
+    {
+      "text": "expandModelArgs/Env()",
+      "x": 461,
+      "y": 372,
+      "width": 111,
+      "height": 14,
+      "labelAt": [
+        516,
+        382
+      ]
+    },
+    {
+      "text": "指引管理与排障",
+      "x": 198,
+      "y": 317,
+      "width": 77,
+      "height": 14,
+      "labelAt": [
+        237,
+        327
+      ]
+    },
+    {
+      "text": "按 providerName 委派",
+      "x": 1014,
+      "y": 393,
+      "width": 106,
+      "height": 14,
+      "labelAt": [
+        1067,
+        403
+      ]
+    },
+    {
+      "text": "stdio ACP 会话",
+      "x": 656,
+      "y": 636,
+      "width": 77,
+      "height": 14,
+      "labelAt": [
+        695,
+        646
+      ]
+    },
+    {
+      "text": "握手 / verify prompt",
+      "x": 233,
+      "y": 563,
+      "width": 106,
+      "height": 14,
+      "labelAt": [
+        286,
+        573
+      ]
+    }
+  ]
+}
