@@ -1,97 +1,195 @@
 {
-  "version": 1,
+  "version": 2,
   "agents": [
     {
       "id": "opencode",
       "label": "OpenCode",
       "name": "opencode",
       "command": "opencode",
-      "args": ["acp"],
-      "env": { "OPENCODE_CONFIG_CONTENT": "{\"model\":\"{model}\"}" },
+      "args": [
+        "acp"
+      ],
+      "env": {
+        "OPENCODE_CONFIG_CONTENT": "{\"model\":\"{model}\"}"
+      },
       "homepage": "https://opencode.ai/",
       "install": "npm",
       "installLabel": "npm 全局安装（Node.js 环境）",
-      "installNote": "PATH 上是 .cmd shim，插件会自动解析到内部 exe；若升级后 shim 变成 node 脚本形式，改用 cmd /c 启动或浏览选定 exe。",
-      "summary": "已验证：握手、模型列表、真实测试。模型走 OPENCODE_CONFIG_CONTENT 环境变量。",
+      "installNote": "优先使用 PATH 上的 opencode；未安装时自动改用 npx 启动 @opencode/cli。npm 全局安装的 .cmd shim 在 Windows 上会自动解析到内部 exe。",
+      "summary": "已验证：握手、模型列表、真实调用。模型走 OPENCODE_CONFIG_CONTENT 环境变量。",
       "verifiedAt": "2026-10-24",
-      "verifiedVersion": "2.1.4"
+      "verifiedVersion": "2.6.7",
+      "npx": {
+        "package": "@opencode/cli@2.6.7",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "OPENCODE_CONFIG_CONTENT": "{\"model\":\"{model}\"}"
+        }
+      }
     },
     {
       "id": "qoder",
       "label": "Qoder CLI",
       "name": "qoder",
       "command": "qoderclicn",
-      "args": ["--acp", "--model", "{model}"],
+      "args": [
+        "--acp",
+        "--model",
+        "{model}"
+      ],
       "env": {},
       "homepage": "https://qoder.cn/cli",
       "install": "installer",
       "installLabel": "官方安装器（安装包）",
-      "installNote": "安装包提供真实 .exe，可直接 spawn，路径相对固定。",
-      "summary": "已验证：握手、模型列表、真实测试。模型走 --model 参数。",
+      "installNote": "优先使用 PATH 上的 qoderclicn / qodercli；未安装时自动改用 npx 启动 @qoder-ai/qodercli。",
+      "summary": "已验证：握手、模型列表、真实调用。模型走 --model 参数。",
       "verifiedAt": "2026-10-24",
-      "verifiedVersion": "1.1.78"
+      "verifiedVersion": "1.2.3",
+      "aliases": [
+        "qodercli",
+        "qoder"
+      ],
+      "npx": {
+        "package": "@qoder-ai/qodercli@1.2.3",
+        "args": [
+          "--acp",
+          "--model",
+          "{model}"
+        ]
+      }
     },
     {
       "id": "mimo",
       "label": "MiMo Code",
       "name": "mimo",
       "command": "mimo",
-      "args": ["acp"],
-      "env": { "MIMOCODE_CONFIG_CONTENT": "{\"model\":\"{model}\"}" },
+      "args": [
+        "acp"
+      ],
+      "env": {
+        "MIMOCODE_CONFIG_CONTENT": "{\"model\":\"{model}\"}"
+      },
       "homepage": "https://mimo.xiaomi.com/zh/mimocode",
       "install": "installer",
       "installLabel": "官方安装器（安装包）",
-      "installNote": "安装包提供真实 .exe，可直接 spawn；冷启动较慢（约 4.4s）。",
-      "summary": "已验证：握手、模型列表、真实测试。模型走 MIMOCODE_CONFIG_CONTENT 环境变量。",
+      "installNote": "优先使用 PATH 上的 mimo；未安装时自动改用 npx 启动 @mimo-ai/cli（首次下载可能较慢）。",
+      "summary": "已验证：握手、模型列表、真实调用。模型走 MIMOCODE_CONFIG_CONTENT 环境变量。",
       "verifiedAt": "2026-10-24",
-      "verifiedVersion": "0.1.15"
+      "verifiedVersion": "0.1.18",
+      "npx": {
+        "package": "@mimo-ai/cli@0.1.18",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "MIMOCODE_CONFIG_CONTENT": "{\"model\":\"{model}\"}"
+        }
+      }
     },
     {
       "id": "codebuddy",
       "label": "CodeBuddy Code",
       "name": "codebuddy",
-      "command": "cmd",
-      "args": ["/c", "codebuddy", "--acp", "--model", "{model}"],
+      "command": "codebuddy",
+      "args": [
+        "--acp",
+        "--model",
+        "{model}"
+      ],
       "env": {},
       "homepage": "https://www.codebuddy.cn/cli/",
       "install": "npm",
       "installLabel": "npm 全局安装（Node.js 环境）",
-      "installNote": "shim 是 node 脚本形式（非 .exe），需经 cmd /c 启动。",
-      "summary": "已验证：握手、模型列表、真实测试。模型走 --model 参数。",
+      "installNote": "优先使用 PATH 上的 codebuddy；未安装时自动改用 npx 启动 @tencent-ai/codebuddy-code。Windows 下 npm shim 经 cmd /c 启动。",
+      "summary": "已验证：握手、模型列表、真实调用。模型走 --model 参数。",
       "verifiedAt": "2026-10-26",
-      "verifiedVersion": "2.176.0"
+      "verifiedVersion": "2.191.5",
+      "aliases": [
+        "codebuddy-code",
+        "cbc"
+      ],
+      "winCommand": "cmd",
+      "winArgs": [
+        "/c",
+        "codebuddy",
+        "--acp",
+        "--model",
+        "{model}"
+      ],
+      "npx": {
+        "package": "@tencent-ai/codebuddy-code@2.191.5",
+        "args": [
+          "--acp",
+          "--model",
+          "{model}"
+        ]
+      }
     },
     {
       "id": "kimi",
       "label": "Kimi Code",
       "name": "kimi",
       "command": "kimi",
-      "args": ["-m", "{model}", "acp"],
+      "args": [
+        "-m",
+        "{model}",
+        "acp"
+      ],
       "env": {},
       "homepage": "https://www.kimi.com/",
       "install": "installer",
       "installLabel": "官方安装器（安装包）",
-      "installNote": "真实 .exe；新装后需重启 DSH 让 PATH 生效。",
-      "summary": "握手、模型列表与真实调用链路已验证。",
+      "installNote": "优先使用 PATH 上的 kimi；未安装时自动改用 npx 启动 @moonshot-ai/kimi-code。",
+      "summary": "已验证：握手、模型列表与真实调用链路。模型走 -m 全局参数。",
       "status": "verified",
       "verifiedAt": "2026-10-26",
-      "verifiedVersion": "2.3.2"
+      "verifiedVersion": "2.10.2",
+      "aliases": [
+        "kimi-code"
+      ],
+      "npx": {
+        "package": "@moonshot-ai/kimi-code@2.10.2",
+        "args": [
+          "-m",
+          "{model}",
+          "acp"
+        ]
+      }
     },
     {
       "id": "minimax",
       "label": "MiniMax Code",
       "name": "minimax",
-      "command": "cmd",
-      "args": ["/c", "mcode", "-m", "{model}", "acp"],
+      "command": "mcode",
+      "args": [
+        "acp"
+      ],
       "env": {},
       "homepage": "https://agent.minimax.cn/docs/cli/integrations",
       "install": "npm",
       "installLabel": "npm 全局安装（Node.js 环境）",
-      "installNote": "shim 是 node 脚本形式（cli.js），需 cmd /c 启动。",
-      "summary": "握手、模型列表与真实调用链路已验证。",
+      "installNote": "优先使用 PATH 上的 mcode；未安装时自动改用 npx 启动 @minimax-ai/code-acp（首次会下载 CLI）。Windows 下 npm shim 经 cmd /c 启动。",
+      "summary": "已验证：握手、模型列表与真实调用链路。登录由插件主动拉起终端登录流程。",
       "status": "verified",
       "verifiedAt": "2026-10-26",
-      "verifiedVersion": "0.6.12"
+      "verifiedVersion": "0.9.2",
+      "aliases": [
+        "code-acp"
+      ],
+      "winCommand": "cmd",
+      "winArgs": [
+        "/c",
+        "mcode",
+        "acp"
+      ],
+      "npx": {
+        "package": "@minimax-ai/code-acp@0.9.2",
+        "args": [
+          "acp"
+        ]
+      }
     }
   ]
 }
